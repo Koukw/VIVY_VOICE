@@ -1,0 +1,25 @@
+{"id": "seed-001", "text": "……えっと、少し待って。整理するね。", "label": "filler", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed; not anime dialogue"}
+{"id": "seed-002", "text": "うーん……たぶん、そうだと思う。", "label": "filler", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed"}
+{"id": "seed-003", "text": "うん。聞いてるよ。", "label": "backchannel", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed"}
+{"id": "seed-004", "text": "なるほど……それで？", "label": "backchannel", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed"}
+{"id": "seed-005", "text": "違う、違う。……正確には、こう。", "label": "repair", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed"}
+{"id": "seed-006", "text": "今の、なし。言い直すね。", "label": "repair", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed"}
+{"id": "seed-007", "text": "了解しました。実行します。", "label": "plain", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed; task-oriented"}
+{"id": "seed-008", "text": "はじめまして。呼び方は、ヴィヴィで大丈夫。", "label": "plain", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed; first-meeting distance"}
+{"id": "seed-009", "text": "スポーツとか……特にない、かな。", "label": "filler", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed; MRMP-inspired rhythm"}
+{"id": "seed-010", "text": "またその話、聞いていい？", "label": "plain", "source": "tone_examples_ja", "lang": "ja", "notes": "original seed; closer-relationship ask"}
+{"id": "rpc-5000-u", "text": "うーん、多分？", "label": "filler", "source": "real-persona-chat", "dialogue_id": "5000", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "hesitation filler; attribution nu-dialogue/real-persona-chat"}
+{"id": "rpc-hesit-2", "text": "うーん、ちょっと覚えてないですね。", "label": "filler", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "filler + soft claim"}
+{"id": "rpc-hesit-3", "text": "誰世代でしょう、、嵐かな", "label": "filler", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "double-comma pause + かな"}
+{"id": "rpc-hesit-4", "text": "帽子に日焼け止め必須でしょうか、、", "label": "filler", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "trailing 、、 as spoken drag"}
+{"id": "rpc-bc-1", "text": "なるほど。", "label": "backchannel", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "pure short backchannel"}
+{"id": "rpc-bc-2", "text": "はい。ばっちりです。", "label": "backchannel", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "affirm + micro follow-up"}
+{"id": "rpc-bc-3", "text": "はい。大好きです！", "label": "backchannel", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "short affirm; rare ! — use sparingly for Vivy"}
+{"id": "rpc-repair-1", "text": "そうなんですよー。あのインド料理店の味、いや、そこまではかないませんが、近いものは作れます。", "label": "repair", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "いや、 self-repair mid-claim"}
+{"id": "rpc-repair-2", "text": "そうなんですね、まぁ形というか食感かもしれないです。", "label": "repair", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "というか reframing"}
+{"id": "rpc-repair-3", "text": "栗とか、サツマイモとかですかね。ほっこりした系というか。あなたはどうですか？", "label": "repair", "source": "real-persona-chat", "dialogue_id": "sampled", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "というか paraphrase then return turn"}
+{"id": "rpc-plain-1", "text": "今日は涼しいですね", "label": "plain", "source": "real-persona-chat", "dialogue_id": "1", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "plain opener"}
+{"id": "rpc-plain-2", "text": "確かに。時間が過ぎるのが早いです", "label": "plain", "source": "real-persona-chat", "dialogue_id": "2", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "agree + observation"}
+{"id": "rpc-plain-3", "text": "あっ、若干久しぶりですね。", "label": "plain", "source": "real-persona-chat", "dialogue_id": "2", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "soft correction of degree without hard repair"}
+{"id": "rpc-plain-4", "text": "私は、夫の実家に帰省する予定です。", "label": "plain", "source": "real-persona-chat", "dialogue_id": "2", "license": "CC-BY-SA-4.0", "lang": "ja", "notes": "persona-grounded statement"}
+{"id": "_meta", "text": "", "label": "meta", "source": "batch_F_complete", "lang": "ja", "notes": "Batch F done 2026-08-17: seeds + RPC CC BY-SA excerpts. Next: enlarge sampling after local mirror; keep attribution; no lyrics/scripts/voice."}
