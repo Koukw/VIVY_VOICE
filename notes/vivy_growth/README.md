@@ -12,7 +12,8 @@
 | `tone_examples_ja.md` | 日文口語短句範例 |
 | `vivy_expression_suggestions.md` | 表現建議（不自動套用 conf） |
 | `trainable_manifest.md` | 可訓練資料與參數建議 |
-| `rpc_pattern_sample_draft.jsonl` | 發話模式分類草稿（批次 F 骨架） |
+| `rpc_pattern_sample_draft.jsonl` | 發話模式分類樣本（seed＋RPC 短摘） |
+| `mrmp_distance_contrast.md` | MRMP First time／Family 距離對照 |
 
 ## 硬性邊界
 
