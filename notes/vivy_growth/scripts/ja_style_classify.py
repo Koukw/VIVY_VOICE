@@ -1,0 +1,93 @@
+"""Shared JA casual-utterance heuristic labels (batch O+).
+
+Heuristic only — human review recommended before training.
+Fixes from QA batch N:
+  - bare というか / じゃなくて no longer force `repair`
+  - bare ちょっと (degree/time) no longer force `filler`
+  - long backchannel+content → not labeled pure backchannel
+"""
+from __future__ import annotations
+
+import re
+
+LABELS = ("filler", "backchannel", "repair", "plain")
+
+# Hesitation / softener cues (ちょっと handled separately)
+FILLER_RE = re.compile(
+    r"(うーん|えっと|あの[ー〜]?|まあ|まぁ|かな[ぁあ]?|でしょうか|多分|たぶん|"
+    r"、、|…|\.\.\.|？$|\?$)"
+)
+# Softener ちょっと only with hesitation context, or ultra-short softener turns
+CHOTTO_HESITATION_RE = re.compile(r"(…|\.\.\.|、、|かな|えっと|うーん|あの)")
+CHOTTO_SHORT_RE = re.compile(r"^ちょっと([、…]|\.\.\.)?")
+
+BACKCHANNEL_RE = re.compile(
+    r"^(なるほど|そうなんです[よねか]|そうですね|はい|うん|ええ|ああ|あぁ|"
+    r"へえ|へー|そうか|そっか|たしかに|確かに|わかりました|了解)"
+)
+
+# Strong self-repair / retract markers only (no bare というか / じゃなくて)
+REPAIR_STRONG_RE = re.compile(
+    r"(^いや[、,]|、いや[、,]|言い直|訂正|違う[、,]|違った[、,])"
+)
+# というか / ていうか only with nearby retract/correction frame
+REPAIR_TOIUKA_RE = re.compile(
+    r"(いや|違う|違った|じゃなくて|ではなく).{0,16}(というか|ていうか)"
+    r"|(というか|ていうか).{0,16}(いや|違う|違った)"
+)
+# Explicit retract: correction cue immediately before じゃなくて / ではなく
+REPAIR_JANAKUTE_RE = re.compile(
+    r"(いや|違う|違った|待って|まて)[、,]?.{0,8}(じゃなくて|ではなく)"
+)
+
+
+def is_repair(text: str) -> bool:
+    t = text.strip()
+    if REPAIR_STRONG_RE.search(t):
+        return True
+    if REPAIR_TOIUKA_RE.search(t):
+        return True
+    if REPAIR_JANAKUTE_RE.search(t):
+        return True
+    return False
+
+
+def is_filler(text: str) -> bool:
+    t = text.strip()
+    if FILLER_RE.search(t):
+        return True
+    if "ちょっと" in t and CHOTTO_HESITATION_RE.search(t):
+        return True
+    if CHOTTO_SHORT_RE.match(t) and len(t) <= 15:
+        return True
+    return False
+
+
+def is_backchannel(text: str) -> bool:
+    t = text.strip()
+    if not BACKCHANNEL_RE.match(t):
+        return False
+    if len(t) <= 12:
+        return True
+    if len(t) > 28:
+        return False
+    # Drop pure-backchannel if a second clause carries real content
+    parts = re.split(r"[。．！!？?\n]", t, maxsplit=1)
+    if len(parts) > 1 and len(parts[1].strip()) >= 8:
+        return False
+    return True
+
+
+def classify(text: str) -> str | None:
+    t = text.strip()
+    if not t or len(t) > 80:
+        return None
+    if is_backchannel(t):
+        return "backchannel"
+    if is_repair(t):
+        return "repair"
+    if is_filler(t) and len(t) <= 40:
+        return "filler"
+    if 4 <= len(t) <= 40 and not t.endswith("！") and "!" not in t:
+        return "plain"
+    return None
