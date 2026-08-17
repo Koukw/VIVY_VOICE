@@ -1,0 +1,8 @@
+# Local corpus mirrors (large; clone per data/raw/README.md)
+data/raw/real-persona-chat/
+data/raw/mrmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
