@@ -1,0 +1,11 @@
+# Local corpus mirrors (large; clone per data/raw/README.md)
+data/raw/real-persona-chat/
+data/raw/mrmp/
+
+# Local SFT run artifacts (adapters / checkpoints)
+data/processed/sft_runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
